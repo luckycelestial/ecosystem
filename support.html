@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" style="margin: 0; padding: 0; box-sizing: border-box;">
+<head>
+  <title>EcoWorld - Support Us</title>
+</head>
+<body style="margin: 0; padding: 0; box-sizing: border-box; background-color: #f2fff5; color: #11422b;">
+  <header style="background-color: #0f9d58; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 12.8px 24px;">
+    <h1 style="font-size: 25.6px;">EcoWorld</h1>
+  </header>
+
+  <main style="max-width: 700px; margin: 24px auto 32px; padding: 0 16px;">
+    <section style="background-color: #ffffff; border-radius: 10px; padding: 24px; border: 1px solid #cce8d6;">
+      <h2 style="margin-bottom: 8px; text-align: center; font-size: 28.8px;">Support Our Mission</h2>
+      <p style="margin-bottom: 12.8px; text-align: center;">Your donation helps us promote eco-friendly habits and create a sustainable future for our planet.</p>
+
+      <div style="margin-bottom: 24px;">
+        <h3 style="margin-bottom: 12.8px; font-size: 19.2px;">Why Support EcoWorld?</h3>
+        <ul style="margin: 0; padding-left: 19.2px;">
+          <li style="margin-bottom: 4px;">Promote environmental awareness globally</li>
+          <li style="margin-bottom: 4px;">Support community eco-initiatives</li>
+          <li style="margin-bottom: 4px;">Fund educational resources</li>
+          <li style="margin-bottom: 4px;">Build a greener tomorrow</li>
+        </ul>
+      </div>
+
+
+
+      <form id="donationForm" style="display: flex; flex-direction: column; gap: 12.8px; margin-bottom: 24px;">
+        <div style="display: flex; flex-direction: column;">
+          <label for="donorName" style="font-size: 14.4px; margin-bottom: 3.2px; font-weight: 600;">Full Name</label>
+          <input type="text" id="donorName" placeholder="Enter your name" required style="padding: 7.2px 9.6px; border-radius: 6px; border: 1px solid #8ee4af; font-size: 14.4px;">
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <label for="donorEmail" style="font-size: 14.4px; margin-bottom: 3.2px; font-weight: 600;">Email Address</label>
+          <input type="email" id="donorEmail" placeholder="Enter your email" required style="padding: 7.2px 9.6px; border-radius: 6px; border: 1px solid #8ee4af; font-size: 14.4px;">
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <label for="donationAmount" style="font-size: 14.4px; margin-bottom: 3.2px; font-weight: 600;">Donation Amount (₹)</label>
+          <input type="number" id="donationAmount" placeholder="0" step="1" min="1" required style="padding: 7.2px 9.6px; border-radius: 6px; border: 1px solid #8ee4af; font-size: 14.4px;">
+        </div>
+
+        <button type="submit" style="display: inline-block; margin-top: 8px; padding: 12.8px 19.2px; border-radius: 999px; font-weight: 600; cursor: pointer; background-color: #0f9d58; color: #ffffff; border: none; font-size: 16px;" onmouseover="this.style.backgroundColor='#0b7b45'" onmouseout="this.style.backgroundColor='#0f9d58'">Proceed to Payment</button>
+      </form>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <a href="index.html" style="display: inline-block; margin-top: 8px; padding: 9.6px 19.2px; border-radius: 999px; font-weight: 600; cursor: pointer; background-color: #ffffff; color: #0f9d58; border: 2px solid #0f9d58; text-decoration: none;" onmouseover="this.style.backgroundColor='#0b7b45'; this.style.color='#ffffff'" onmouseout="this.style.backgroundColor='#ffffff'; this.style.color='#0f9d58'">Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const donationForm = document.getElementById('donationForm');
+    const donorNameInput = document.getElementById('donorName');
+    const donorEmailInput = document.getElementById('donorEmail');
+    const donationAmountInput = document.getElementById('donationAmount');
+
+    donationForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const name = donorNameInput.value.trim();
+      const email = donorEmailInput.value.trim();
+      const amount = parseInt(donationAmountInput.value);
+
+      if (name === '' || email === '' || amount <= 0) {
+        alert('Please fill in all fields with a valid amount.');
+        return;
+      }
+
+      if (!email.includes('@')) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      donorNameInput.value = '';
+      donorEmailInput.value = '';
+      donationAmountInput.value = '';
+
+      alert('Thank you for your support! Your donation of ₹' + amount + ' has been recorded.');
+    });
+  </script>
+</body>
+</html>
